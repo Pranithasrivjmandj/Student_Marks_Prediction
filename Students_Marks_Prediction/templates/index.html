@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Marks Prediction</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="container">
+
+    <h2>Student Marks Prediction</h2>
+
+    <form action="/predict" method="POST">
+
+        <input
+            type="number"
+            name="hours"
+            step="0.1"
+            placeholder="Enter Study Hours"
+            required>
+
+        <br><br>
+
+        <button type="submit">Predict Marks</button>
+
+    </form>
+
+    {% if prediction %}
+
+    <h3>{{ prediction }}</h3>
+
+    {% endif %}
+
+</div>
+
+</body>
+</html>
